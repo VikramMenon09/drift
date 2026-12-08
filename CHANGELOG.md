@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 ([TODO: Vikram — release date])
+## 1.0.0 (2026-12-07)
 
 What 1.0 adds over the original single-architecture build:
 
