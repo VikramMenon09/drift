@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- Drift app icon. Open as icon.html (Big Sur squircle, 824px art on 1024 canvas)
+     or icon.html?touch=1 (full-bleed opaque square for apple-touch-icon). -->
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:transparent}svg{display:block}
+</style></head><body>
+<svg id="s" width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="field" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0b0d11"/><stop offset="1" stop-color="#000"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.36" cy="0.3" r="0.7">
+    <stop offset="0" stop-color="#e6efff" stop-opacity="0.07"/><stop offset="1" stop-color="#e6efff" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="arc" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#e6efff" stop-opacity="0.55"/>
+    <stop offset="0.45" stop-color="#e6efff" stop-opacity="0.1"/>
+    <stop offset="1" stop-color="#e6efff" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="28"/></filter>
+  <clipPath id="clip"><rect id="clipr" x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+</defs>
+<g id="art" clip-path="url(#clip)">
+  <rect id="bg" x="0" y="0" width="1024" height="1024" fill="url(#field)"/>
+  <rect id="bg2" x="0" y="0" width="1024" height="1024" fill="url(#glow)"/>
+  <!-- faint lit arc: a large ring whose upper-left edge catches light -->
+  <g id="ring"><circle cx="512" cy="512" r="330" fill="none" stroke="url(#arc)" stroke-width="4"/></g>
+  <!-- crescent from web/favicon.svg, scaled around its centre -->
+  <g transform="translate(512 512) scale(17.2) translate(-15.4 -16.1)">
+    <path d="M21.5 8.2a9 9 0 1 0 2.3 13.7A7.4 7.4 0 0 1 21.5 8.2z" fill="#e6efff" filter="none"/>
+  </g>
+  <rect id="rim" x="101" y="101" width="822" height="822" rx="184" fill="none" stroke="#e6efff" stroke-opacity="0.08" stroke-width="2"/>
+</g>
+</svg>
+<script>
+if(location.search.includes('touch')){
+  // full-bleed opaque square: iOS applies its own mask
+  const g=document.getElementById('art');g.removeAttribute('clip-path');
+  document.getElementById('rim').remove();
+  document.getElementById('s').insertAdjacentHTML('afterbegin','<rect width="1024" height="1024" fill="#000"/>');
+  document.getElementById('art').setAttribute('transform','translate(512 512) scale(1.243) translate(-512 -512)');
+}
+</script>
+</body></html>

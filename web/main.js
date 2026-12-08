@@ -15,6 +15,35 @@ const params = new URLSearchParams(location.search);
 const fixedTime = params.has('t') ? parseFloat(params.get('t')) : null;
 if (params.get('ui') === '0') document.body.classList.add('bare');
 
+// ---- install help dialog (DOM only, so it works even without WebGL2) ----------
+const installDlg = document.getElementById('install');
+const installOpen = document.getElementById('install-open');
+const copyBtn = document.getElementById('install-copy');
+const installStatus = document.getElementById('install-status');
+installOpen.addEventListener('click', () => { if (!installDlg.open) installDlg.showModal(); });
+document.getElementById('install-close').addEventListener('click', () => installDlg.close());
+// Close only on a true backdrop click: a click on the dialog's own padding also
+// has target === installDlg, so check the point against the dialog's box.
+installDlg.addEventListener('click', (e) => {
+  if (e.target !== installDlg) return;
+  const r = installDlg.getBoundingClientRect();
+  const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+  if (!inside) installDlg.close();
+});
+installDlg.addEventListener('close', () => installOpen.focus());
+let copyTimer = 0;
+copyBtn.addEventListener('click', async () => {
+  let ok = false;
+  try {
+    await navigator.clipboard.writeText(document.getElementById('install-cmd').textContent);
+    ok = true;
+  } catch { /* clipboard blocked: user can select the text */ }
+  copyBtn.textContent = ok ? 'Copied' : 'Press Cmd+C';
+  installStatus.textContent = ok ? 'Command copied' : 'Copy failed. Select the command and press Command C.';
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2000);
+});
+
 const gl = canvas.getContext('webgl2', {
   antialias: false, alpha: false, depth: false, stencil: false,
   powerPreference: 'low-power', preserveDrawingBuffer: false,
@@ -144,6 +173,7 @@ window.addEventListener('hashchange', () => {
 reduceMotion.addEventListener?.('change', (e) => { if (e.matches) setAnimated(false); });
 
 window.addEventListener('keydown', (e) => {
+  if (document.querySelector('dialog[open]')) return;
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key;
   if (k === 'ArrowRight' || k === 'ArrowDown') select(style + 1);

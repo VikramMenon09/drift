@@ -69,6 +69,37 @@ body.hide-ui #ui > *, body.bare #ui > * { pointer-events: none; }
   max-width: 34ch;
   line-height: 1.4;
 }
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cta, .help, .gh { min-height: 44px; }
+.cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #05070b;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease-out;
+}
+.cta:hover { background: #fff; }
+.cta-mobile { display: none; }
+.help {
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--muted);
+  transition: background 0.2s ease-out, color 0.2s ease-out;
+}
+.help:hover { background: var(--hover); color: var(--ink); }
 .gh {
   display: inline-flex;
   align-items: center;
@@ -137,9 +168,9 @@ button {
   border: 0;
   cursor: pointer;
 }
-button:focus-visible, .gh:focus-visible {
-  outline: 1px solid rgba(230, 240, 255, 0.55);
-  outline-offset: 1px;
+button:focus-visible, .gh:focus-visible, .cta:focus-visible {
+  outline: 2px solid rgba(230, 240, 255, 0.75);
+  outline-offset: 2px;
 }
 .chip {
   flex: none;
@@ -201,8 +232,15 @@ body.nogl .bar, body.nogl .keys, body.nogl .caption { display: none; }
   .keys { display: none; }
   .brand p { font-size: 12px; }
   .gh span { display: none; }
-  .gh { padding: 8px; }
+  .gh { padding: 8px; min-width: 44px; justify-content: center; }
+  .top { flex-direction: column; align-items: stretch; gap: 12px; }
+  .actions { justify-content: flex-start; }
   .chip { padding: 8px 12px; }
+}
+
+@media (max-width: 719px), (hover: none) {
+  .cta-desktop { display: none; }
+  .cta-mobile { display: inline-flex; }
 }
 
 @media (hover: none) {
@@ -210,5 +248,81 @@ body.nogl .bar, body.nogl .keys, body.nogl .caption { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #ui, .chip, .gh { transition: none; }
+  #ui, .chip, .gh, .cta, .help, .cmd button { transition: none; }
 }
+
+/* ---- install dialog --------------------------------------------------------- */
+#install {
+  width: min(460px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  margin: auto;
+  padding: 20px 22px 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(10, 12, 16, 0.96);
+  color: var(--ink);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7);
+  font-size: 14px;
+  line-height: 1.5;
+}
+#install::backdrop {
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.dlg-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#install h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.dlg-close {
+  width: 44px;
+  height: 44px;
+  margin: -8px -10px -8px 0;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--muted);
+}
+.dlg-close:hover { background: var(--hover); color: var(--ink); }
+.dlg-close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.dlg-req { margin: 10px 0 0; color: var(--muted); }
+#install ol { margin: 14px 0 0; padding-left: 20px; }
+#install li { margin: 0 0 12px; padding-left: 4px; color: var(--ink); }
+#install li::marker { color: var(--faint); }
+#install li:last-child { margin-bottom: 0; }
+.or { display: block; margin-top: 8px; color: var(--muted); }
+.cmd {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 4px 4px 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(230, 240, 255, 0.04);
+}
+.cmd code {
+  flex: 1;
+  min-width: 0;
+  align-self: center;
+  font: 12px/1.5 ui-monospace, "SF Mono", Menlo, monospace;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.cmd button {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 9px;
+  font-size: 13px;
+  background: var(--on);
+  transition: background 0.2s ease-out;
+}
+.cmd button:hover { background: rgba(230, 240, 255, 0.22); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }

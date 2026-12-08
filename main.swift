@@ -13,6 +13,9 @@ let TINT: (Float, Float, Float) = (0.90, 0.94, 1.00)  // colour of the highlight
 let FPS = 30
 // ----------------------------------------------------------------------------
 
+let SITE_URL = "https://drift-green-zeta.vercel.app"
+let RELEASES_URL = "https://github.com/VikramMenon09/drift/releases/latest"
+
 /// Menu name and the fragment function that draws it.
 let WALLPAPERS: [(name: String, function: String)] = [
     ("Silk", "f_silk"),
@@ -338,6 +341,8 @@ struct Uniforms {
     var pad2: SIMD2<Float> = .zero
 }
 
+enum SnapshotError: Error { case texture, encode, write }
+
 final class Renderer: NSObject, MTKViewDelegate {
     let device: MTLDevice
     let queue: MTLCommandQueue
@@ -389,29 +394,32 @@ final class Renderer: NSObject, MTKViewDelegate {
 
     func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) {}
 
-    func snapshot(width: Int, height: Int, time: Float, to path: String) {
+    func snapshot(width: Int, height: Int, time: Float, style: Int, to path: String) throws {
+        self.style = style
         let td = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .bgra8Unorm, width: width,
                                                           height: height, mipmapped: false)
         td.usage = [.renderTarget, .shaderRead]
         td.storageMode = .shared
-        let tex = device.makeTexture(descriptor: td)!
+        guard let tex = device.makeTexture(descriptor: td),
+              let buf = queue.makeCommandBuffer() else { throw SnapshotError.texture }
         let pass = MTLRenderPassDescriptor()
         pass.colorAttachments[0].texture = tex
         pass.colorAttachments[0].loadAction = .clear
         pass.colorAttachments[0].storeAction = .store
-        let buf = queue.makeCommandBuffer()!
         encode(pass, size: CGSize(width: width, height: height), time: time, buffer: buf)
         buf.commit()
         buf.waitUntilCompleted()
         var px = [UInt8](repeating: 0, count: width * height * 4)
         tex.getBytes(&px, bytesPerRow: width * 4,
                      from: MTLRegionMake2D(0, 0, width, height), mipmapLevel: 0)
-        let ctx = CGContext(data: &px, width: width, height: height, bitsPerComponent: 8,
-                            bytesPerRow: width * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!,
-                            bitmapInfo: CGBitmapInfo.byteOrder32Little.rawValue
-                                | CGImageAlphaInfo.premultipliedFirst.rawValue)!
-        let rep = NSBitmapImageRep(cgImage: ctx.makeImage()!)
-        try! rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: path))
+        guard let ctx = CGContext(data: &px, width: width, height: height, bitsPerComponent: 8,
+                                  bytesPerRow: width * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                  bitmapInfo: CGBitmapInfo.byteOrder32Little.rawValue
+                                      | CGImageAlphaInfo.premultipliedFirst.rawValue),
+              let image = ctx.makeImage(),
+              let png = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])
+        else { throw SnapshotError.encode }
+        do { try png.write(to: URL(fileURLWithPath: path)) } catch { throw SnapshotError.write }
     }
 }
 
@@ -424,14 +432,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     let renderer: Renderer
     let defaults = UserDefaults.standard
     var animated = true
+    var pauseInLowPower = true
+    var pauseItem: NSMenuItem!
+
+    /// Animation is on, and not held back by Low Power Mode.
+    var shouldAnimate: Bool { animated && !(pauseInLowPower && ProcessInfo.processInfo.isLowPowerModeEnabled) }
 
     init(renderer: Renderer) { self.renderer = renderer }
 
     func applicationDidFinishLaunching(_ note: Notification) {
-        defaults.register(defaults: ["animated": true, "style": 0])
+        defaults.register(defaults: ["animated": true, "style": 0, "pauseInLowPower": true])
         animated = defaults.bool(forKey: "animated")
+        pauseInLowPower = defaults.bool(forKey: "pauseInLowPower")
         renderer.style = min(max(defaults.integer(forKey: "style"), 0), WALLPAPERS.count - 1)
-        renderer.frozenTime = animated ? nil : renderer.now
+        syncFrozenTime()
 
         rebuild()
         NotificationCenter.default.addObserver(
@@ -441,6 +455,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             self, selector: #selector(occlusionChanged(_:)),
             name: NSWindow.didChangeOcclusionStateNotification, object: nil)
         let ws = NSWorkspace.shared.notificationCenter
+        NotificationCenter.default.addObserver(
+            self, selector: #selector(powerStateChanged),
+            name: .NSProcessInfoPowerStateDidChange, object: nil)
         ws.addObserver(self, selector: #selector(rebuild), name: NSWorkspace.didWakeNotification, object: nil)
         ws.addObserver(self, selector: #selector(rebuild),
                        name: NSWorkspace.activeSpaceDidChangeNotification, object: nil)
@@ -466,6 +483,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         loginItem = NSMenuItem(title: "Start at login", action: #selector(toggleLogin), keyEquivalent: "")
         loginItem.target = self
         menu.addItem(loginItem)
+        pauseItem = NSMenuItem(title: "Pause in Low Power Mode", action: #selector(togglePauseInLowPower),
+                               keyEquivalent: "")
+        pauseItem.target = self
+        menu.addItem(pauseItem)
+        menu.addItem(.separator())
+        for (title, action) in [("About Drift", #selector(showAbout)),
+                                ("Drift Website\u{2026}", #selector(openSite)),
+                                ("Check for Updates\u{2026}", #selector(openReleases))] {
+            let item = NSMenuItem(title: title, action: action, keyEquivalent: "")
+            item.target = self
+            menu.addItem(item)
+        }
         menu.addItem(.separator())
         menu.addItem(NSMenuItem(title: "Quit Drift", action: #selector(NSApplication.terminate(_:)),
                                 keyEquivalent: "q"))
@@ -476,13 +505,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func refreshMenu() {
         for item in styleItems { item.state = item.tag == renderer.style ? .on : .off }
         animatedItem.state = animated ? .on : .off
+        pauseItem.state = pauseInLowPower ? .on : .off
         loginItem.state = SMAppService.mainApp.status == .enabled ? .on : .off
     }
 
-    /// Animated: draw continuously while visible. Still: draw one frame and stop.
+    /// Freeze on the current moment whenever animation is off (Still, or paused by
+    /// Low Power Mode); run live otherwise. Never touches the saved settings.
+    func syncFrozenTime() {
+        if shouldAnimate { renderer.frozenTime = nil }
+        else if renderer.frozenTime == nil { renderer.frozenTime = renderer.now }
+    }
+
+    /// Animated: draw continuously while visible. Still (or Low Power): draw one frame and stop.
     func applyMode(to window: NSWindow) {
         guard let v = window.contentView as? MTKView else { return }
-        if animated {
+        if shouldAnimate {
             v.enableSetNeedsDisplay = false
             v.isPaused = !window.occlusionState.contains(.visible)
         } else {
@@ -502,10 +539,35 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc func toggleAnimated() {
         animated.toggle()
         defaults.set(animated, forKey: "animated")
-        renderer.frozenTime = animated ? nil : renderer.now
+        syncFrozenTime()
         windows.forEach(applyMode)
         refreshMenu()
     }
+
+    @objc func togglePauseInLowPower() {
+        pauseInLowPower.toggle()
+        defaults.set(pauseInLowPower, forKey: "pauseInLowPower")
+        syncFrozenTime()
+        windows.forEach(applyMode)
+        refreshMenu()
+    }
+
+    /// Can be posted from any thread.
+    @objc func powerStateChanged() {
+        DispatchQueue.main.async { [self] in
+            syncFrozenTime()
+            windows.forEach(applyMode)
+        }
+    }
+
+    @objc func showAbout() {
+        NSApp.activate(ignoringOtherApps: true)
+        NSApp.orderFrontStandardAboutPanel(nil)
+    }
+
+    @objc func openSite() { NSWorkspace.shared.open(URL(string: SITE_URL)!) }
+
+    @objc func openReleases() { NSWorkspace.shared.open(URL(string: RELEASES_URL)!) }
 
     @objc func occlusionChanged(_ note: Notification) {
         guard let w = note.object as? NSWindow, windows.contains(w) else { return }
@@ -566,14 +628,35 @@ guard let device = MTLCreateSystemDefaultDevice(), let renderer = Renderer(devic
     exit(1)
 }
 
-// `Drift --snapshot out.png [width height time style]` renders one still frame and exits.
+func fail(_ message: String, code: Int32) -> Never {
+    FileHandle.standardError.write("\(message)\n".data(using: .utf8)!)
+    exit(code)
+}
+
 let args = CommandLine.arguments
-if let i = args.firstIndex(of: "--snapshot"), args.count > i + 1 {
-    let w = args.count > i + 3 ? Int(args[i + 2]) ?? 2560 : 2560
-    let h = args.count > i + 3 ? Int(args[i + 3]) ?? 1664 : 1664
-    let t = args.count > i + 4 ? Float(args[i + 4]) ?? 0 : 0
-    renderer.style = args.count > i + 5 ? Int(args[i + 5]) ?? 0 : 0
-    renderer.snapshot(width: w, height: h, time: t, to: args[i + 1])
+
+// `Drift --list` prints "index<TAB>name" for each design and exits.
+if args.contains("--list") {
+    for (i, w) in WALLPAPERS.enumerated() { print("\(i)\t\(w.name)") }
+    exit(0)
+}
+
+// `Drift --snapshot out.png [width height time style]` renders one still frame and exits.
+if let i = args.firstIndex(of: "--snapshot") {
+    let usage = "usage: Drift --snapshot out.png [width height time style]"
+    let rest = Array(args[(i + 1)...])
+    guard (1...5).contains(rest.count), !rest[0].hasPrefix("--") else { fail(usage, code: 2) }
+    func arg(_ n: Int) -> String? { n < rest.count ? rest[n] : nil }
+    var w = 2560, h = 1664, t: Float = 0, style = 0
+    if let a = arg(1) { guard let v = Int(a), (16...8192).contains(v) else { fail(usage, code: 2) }; w = v }
+    if let a = arg(2) { guard let v = Int(a), (16...8192).contains(v) else { fail(usage, code: 2) }; h = v }
+    if let a = arg(3) { guard let v = Float(a), v.isFinite else { fail(usage, code: 2) }; t = v }
+    if let a = arg(4) { guard let v = Int(a), (0..<WALLPAPERS.count).contains(v) else { fail(usage, code: 2) }; style = v }
+    do {
+        try renderer.snapshot(width: w, height: h, time: t, style: style, to: rest[0])
+    } catch {
+        fail("Drift: snapshot failed (\(error)) for \(rest[0])", code: 1)
+    }
     exit(0)
 }
 

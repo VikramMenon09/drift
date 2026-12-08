@@ -1,2 +1,6 @@
+# launch/assets/raw/ is regenerable (~20 MB of 2540x1520 frames): build/Drift.app/Contents/MacOS/Drift --snapshot launch/assets/raw/<name>.png 2540 1520 100 <index>
 .vercel
 .DS_Store
+build/
+dist/
+launch/assets/raw/
