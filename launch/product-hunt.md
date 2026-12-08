@@ -52,7 +52,7 @@ Post this as the first comment as soon as the page is live. Fill in the two TODO
 
 ## 6. Gallery (1270x760, at least 1 required, 3 or more recommended)
 
-All files are in `launch/assets/`. Gallery-2 and gallery-4 are renders of the shaders. Gallery-1, gallery-3 and gallery-5 use HTML mocks of the menu bar and browser chrome around real shader output. Real screen captures could replace them. [TODO: Vikram — decide whether to swap in real captures before launch]
+All files are in `launch/assets/`. Gallery-2 and gallery-4 are renders of the shaders. Gallery-1 and gallery-3 are real screen captures of Drift 1.0.0 on macOS 27, with the real menu bar and menu. Gallery-5 still uses an HTML mock of the browser chrome around real shader output.
 
 1. `gallery-1.png`: Silk with the tagline over it. Caption: "Silk, one of nine near-black designs."
 2. `gallery-2.png`: The 3x3 grid. Caption: "All nine designs: Silk, Rings, Dots, Honeycomb, Waves, Facets, Orbits, Tunnel, Cubes."
@@ -84,7 +84,7 @@ Before scheduling:
 - [ ] Optional: $99 Apple Developer Program and notarization **[NEEDS USER OK]**
 - [ ] Optional: Homebrew tap **[NEEDS USER OK]**
 - [ ] Clean-account QA on a fresh macOS user: first launch, multiple displays, sleep and wake, Spaces, full-screen apps, Start at Login
-- [ ] Record the demo video and optionally replace the mock-based gallery-1, 3 and 5 with real captures at 1270x760
+- [ ] Record the demo video and optionally replace the mock-based gallery-5 with a real browser capture at 1270x760
 - [ ] Upload the video **[NEEDS USER OK]**
 - [ ] Fill or remove every `[TODO]` in this file
 - [ ] Schedule the PH post 1 to 30 days ahead at 12:01 AM PT (from 2026-12-07 the latest date is 2027-01-06) **[NEEDS USER OK]**
