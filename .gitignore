@@ -4,3 +4,6 @@
 build/
 dist/
 launch/assets/raw/
+
+# Raw 5K renders for the cinematic stills (regenerate: Drift --snapshot launch/assets/cinematic/src/tunnel.png 5120 2142 37 7; ... src/silk.png 5120 2880 64 0)
+launch/assets/cinematic/src/

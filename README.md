@@ -2,6 +2,8 @@
 
 Free, open-source live wallpapers for macOS: nine near-black Metal shaders, switched from the menu bar.
 
+![Drift: the Tunnel design, with the title over it](launch/assets/cinematic/tunnel-2560.png)
+
 ![Nine designs: Silk, Rings, Dots, Honeycomb, Waves, Facets, Orbits, Tunnel and Cubes](launch/assets/gallery-2.png)
 
 ## Try it in your browser

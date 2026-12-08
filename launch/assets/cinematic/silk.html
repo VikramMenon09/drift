@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><style>
+/* close crop on Silk: image scaled 1.25x; shallow depth of field via a blurred copy masked to the edges */
+.frame img{width:125%;left:-6%;top:-6%}
+.dof{-webkit-mask-image:radial-gradient(ellipse 70% 95% at 48% 45%,transparent 55%,#000 100%);mask-image:radial-gradient(ellipse 70% 95% at 48% 45%,transparent 55%,#000 100%)}
+.dof img{filter:blur(.35vw) brightness(1.28) contrast(1.08)}
+.tone{position:absolute;inset:0;mix-blend-mode:soft-light;background:linear-gradient(100deg,rgba(255,176,120,.22),rgba(0,0,0,0) 45%,rgba(120,170,255,.26))}
+.credit{position:absolute;left:3.2vw;bottom:2.6vw}
+.credit h2{margin:0;font-weight:200;font-size:2.4vw;letter-spacing:.06em}
+.credit p{margin:.6vw 0 0;font-size:.85vw;letter-spacing:.3em;text-transform:uppercase;color:rgba(220,230,255,.7)}
+.shade{position:absolute;inset:0;background:linear-gradient(to top right,rgba(0,0,0,.6),rgba(0,0,0,0) 40%)}
+</style></head><body>
+<div class="bar top"><span>Drift</span><span>01 / 09</span></div>
+<div class="frame"><img class="grade" src="src/silk.png"><img class="bloom" src="src/silk.png">
+<div class="dof" style="position:absolute;inset:0"><img src="src/silk.png" style="width:125%;left:-6%;top:-6%"></div>
+<div class="tone"></div><div class="shade"></div><div class="vig"></div><div class="grain"></div>
+<div class="credit"><h2>Silk</h2><p>One of nine near-black live wallpapers</p></div></div>
+<div class="bar bot"><span>macOS 13+ · Free</span><span>drift-green-zeta.vercel.app</span></div>
+</body></html>
