@@ -20,7 +20,7 @@ Drift is a free, open-source menu bar app for macOS 13+ with nine live wallpaper
 
 ## 3. Suggested topics (3)
 
-Mac, Open Source, Design Tools. (confirm in PH's picker) [TODO: Vikram — pick the closest match if a name is missing]
+Mac, Open Source, Design Tools. (confirm in PH's picker)
 
 ## 4. Links
 
@@ -30,11 +30,11 @@ Mac, Open Source, Design Tools. (confirm in PH's picker) [TODO: Vikram — pick 
 - **Pricing:** Free (MIT)
 - **Maker:** "I made this" (no hunter needed)
 
-## 5. Maker comment (limit 5,000; this one is 1,519 characters)
+## 5. Maker comment (limit 5,000; this one is 1,386 characters)
 
-Post this as the first comment as soon as the page is live. Fill in the two TODOs.
+Post this as the first comment as soon as the page is live.
 
-> Hi, I'm Vikram. [TODO: Vikram — who you are, in a sentence or two; only what you want public]. I built Drift because [TODO: Vikram — the real reason you wanted a near-black live wallpaper].
+> Hi, I'm Vikram. I built Drift because I wanted to make my Mac look nice while using AI.
 >
 > Drift is a menu bar app for macOS 13 and up with nine live wallpapers: Silk, Rings, Dots, Honeycomb, Waves, Facets, Orbits, Tunnel and Cubes. Each one is a small Metal shader. It draws at 30 fps and pauses when something covers the desktop. There's an Animated toggle (off draws one still frame) and Start at login, and no Dock icon.
 >
@@ -52,7 +52,7 @@ Post this as the first comment as soon as the page is live. Fill in the two TODO
 
 ## 6. Gallery (1270x760, at least 1 required, 3 or more recommended)
 
-All files are in `launch/assets/`. Gallery-2 and gallery-4 are renders of the shaders. Gallery-1 and gallery-3 are real screen captures of Drift 1.0.0 on macOS 27, with the real menu bar and menu. Gallery-5 still uses an HTML mock of the browser chrome around real shader output.
+All files are in `launch/assets/`. Gallery-2 and gallery-4 are renders of the shaders. Gallery-1 and gallery-3 are real screen captures of Drift 1.0.0 on macOS 27, with the real menu bar and menu. Gallery-5 is a real Chrome window capture of the live site.
 
 1. `gallery-1.png`: Silk with the tagline over it. Caption: "Silk, one of nine near-black designs."
 2. `gallery-2.png`: The 3x3 grid. Caption: "All nine designs: Silk, Rings, Dots, Honeycomb, Waves, Facets, Orbits, Tunnel, Cubes."
@@ -61,16 +61,20 @@ All files are in `launch/assets/`. Gallery-2 and gallery-4 are renders of the sh
 5. `gallery-5.png`: The browser demo, on Waves. Caption: "Try all nine in your browser first. Press 1 to 9."
 6. Logo: `launch/assets/logo-240.png` (240x240, max 2 MB).
 
-## 7. Demo video shot list (30 to 60 s, 16:9, recorded with QuickTime)
+## 7. Demo video (45 s, 1920x1080, 60 fps)
 
-Upload to YouTube and link it; PH takes video by link.
+`launch/assets/drift-demo.mp4`, built by `launch/video/make-video.sh`. Every wallpaper frame comes from Drift's own renderer at exact timestamps, so the motion is smooth (no screen-recording stutter). The menu and browser shots are the real screen captures from `launch/assets/raw/`. No audio.
 
-- 0 to 4 s: Fade in on Silk, desktop only.
-- 4 to 22 s: Open the menu bar picker and cycle through the designs, about 2 s each.
-- 22 to 30 s: Drag a window over the desktop, then switch Animated to Still.
-- 30 to 42 s: Browser demo. Press 1 to 9, then F for fullscreen.
-- 42 to 52 s: Download the DMG, drag Drift to Applications, then Open Anyway on first launch.
-- 52 to 60 s: End card with the tagline and the URL.
+Upload it to YouTube (unlisted is fine) and paste the link; PH takes video by link.
+
+- 0 to 6 s: Fade in on Silk, with the Drift wordmark.
+- 6 to 29 s: All nine designs, about 2.9 s each, with crossfades and each design's name and one-line description.
+- 29 to 33 s: The real menu bar picker over Rings. "Pick one from the menu bar. No Dock icon."
+- 33 to 37 s: The real browser demo. "Try all nine in your browser first."
+- 37 to 40 s: "Free · open source · macOS 13+" and the install steps.
+- 40 to 45 s: End card with the tagline and the URL, then fade to black.
+
+To rebuild after a change: `bash launch/video/make-video.sh` (about 8 minutes; needs Drift in /Applications and ffmpeg).
 
 ## 8. Launch-day checklist
 
@@ -78,15 +82,15 @@ Every outward-facing step needs your OK first.
 
 Before scheduling:
 
-- [ ] Push the `launch-prep` branch and tag v1.0.0 on it; the release workflow builds a draft release **[NEEDS USER OK]**
-- [ ] Publish the draft GitHub Release, so the Download button's `releases/latest/download/Drift.dmg` link works **[NEEDS USER OK]**
-- [ ] Then merge to main and push (this triggers the Vercel production deploy of the new landing page) **[NEEDS USER OK]**
+- [x] Push the `launch-prep` branch and tag v1.0.0 on it; the release workflow builds a draft release (done 2026-12-07)
+- [x] Publish the draft GitHub Release, so the Download button's `releases/latest/download/Drift.dmg` link works (done 2026-12-07)
+- [x] Then merge to main and push (this triggers the Vercel production deploy of the new landing page) (done 2026-12-07)
 - [ ] Optional: $99 Apple Developer Program and notarization **[NEEDS USER OK]**
 - [ ] Optional: Homebrew tap **[NEEDS USER OK]**
 - [ ] Clean-account QA on a fresh macOS user: first launch, multiple displays, sleep and wake, Spaces, full-screen apps, Start at Login
-- [ ] Record the demo video and optionally replace the mock-based gallery-5 with a real browser capture at 1270x760
+- [x] Make the demo video (`launch/assets/drift-demo.mp4`) and replace gallery-5 with a real browser capture
 - [ ] Upload the video **[NEEDS USER OK]**
-- [ ] Fill or remove every `[TODO]` in this file
+- [x] Fill or remove every `[TODO]` in this file
 - [ ] Schedule the PH post 1 to 30 days ahead at 12:01 AM PT (from 2026-12-07 the latest date is 2027-01-06) **[NEEDS USER OK]**
 
 On launch day:
