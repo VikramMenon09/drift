@@ -1,12 +1,14 @@
 import { VERTEX, WALLPAPERS, fragmentSource, SPEED, BRIGHTNESS, TINT, FPS } from './shaders.js';
 
 const canvas = document.getElementById('wall');
-const ui = document.getElementById('ui');
+const player = document.getElementById('player');
+const controls = document.getElementById('controls');
 const picker = document.getElementById('picker');
 const nameEl = document.getElementById('name');
 const blurbEl = document.getElementById('blurb');
 const playBtn = document.getElementById('play');
 const fsBtn = document.getElementById('fullscreen');
+const keysEl = document.querySelector('.keys');
 const noteEl = document.getElementById('note');
 
 const params = new URLSearchParams(location.search);
@@ -121,7 +123,7 @@ WALLPAPERS.forEach((w, i) => {
   b.textContent = w.name;
   b.setAttribute('role', 'radio');
   b.title = `${w.name} (${i + 1})`;
-  b.addEventListener('click', () => select(i));
+  b.addEventListener('click', () => { select(i); b.focus({ preventScroll: true }); });
   picker.appendChild(b);
 });
 
@@ -137,7 +139,6 @@ function select(i, { fromHash = false } = {}) {
     b.setAttribute('aria-checked', String(j === style));
     b.tabIndex = j === style ? 0 : -1;
   });
-  picker.children[style].scrollIntoView({ block: 'nearest', inline: 'nearest' });
   needsDraw = true;
 }
 
@@ -156,12 +157,14 @@ document.getElementById('next').addEventListener('click', () => select(style + 1
 
 function toggleFullscreen() {
   if (document.fullscreenElement) document.exitFullscreen?.();
-  else document.documentElement.requestFullscreen?.().catch(() => {});
+  else player.requestFullscreen?.().catch(() => {});
 }
 fsBtn.addEventListener('click', toggleFullscreen);
-if (!document.documentElement.requestFullscreen) fsBtn.hidden = true;
+if (!player.requestFullscreen) fsBtn.hidden = true;
 document.addEventListener('fullscreenchange', () => {
   fsBtn.setAttribute('aria-pressed', String(!!document.fullscreenElement));
+  document.body.classList.remove('hide-ui');
+  keysEl.classList.toggle('fs', !!document.fullscreenElement);
   poke();
 });
 
@@ -176,24 +179,30 @@ window.addEventListener('keydown', (e) => {
   if (document.querySelector('dialog[open]')) return;
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key;
-  if (k === 'ArrowRight' || k === 'ArrowDown') select(style + 1);
-  else if (k === 'ArrowLeft' || k === 'ArrowUp') select(style - 1);
+  if (e.target instanceof HTMLElement && e.target.matches('input, textarea, select, [contenteditable]')) return;
+  // Shortcuts act only in fullscreen, over the player, or with focus inside it, so the page scrolls normally elsewhere.
+  const fs = !!document.fullscreenElement;
+  if (!(fs || player.matches(':hover') || player.contains(document.activeElement))) return;
+  if (k === 'ArrowRight') select(style + 1);
+  else if (k === 'ArrowLeft') select(style - 1);
   else if (k >= '1' && k <= '9') select(Number(k) - 1);
-  else if (k === ' ' && !(e.target instanceof HTMLButtonElement)) setAnimated(!animated);
+  // On other buttons and links, space keeps its normal job; on a picker chip it pauses.
+  else if (k === ' ' && !(e.target instanceof HTMLElement && e.target.matches('a, button:not(.chip)'))) setAnimated(!animated);
   else if (k === 'f' || k === 'F') toggleFullscreen();
-  else if (k === 'h' || k === 'H') document.body.classList.toggle('hide-ui');
+  else if ((k === 'h' || k === 'H') && fs) document.body.classList.toggle('hide-ui');
   else return;
   e.preventDefault();
   poke();
 });
 
-// ---- controls fade out when the pointer rests, like a real wallpaper ----------
+// ---- in fullscreen only, controls fade out when the pointer rests ---------------
 let idleTimer = 0;
 function poke() {
   document.body.classList.remove('idle');
   clearTimeout(idleTimer);
+  if (!document.fullscreenElement) return;
   idleTimer = setTimeout(() => {
-    if (!ui.matches(':hover') && !ui.contains(document.activeElement)) document.body.classList.add('idle');
+    if (!controls.matches(':hover') && !controls.querySelector(':focus-visible')) document.body.classList.add('idle');
     else poke();
   }, 3500);
 }

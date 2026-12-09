@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T01:58:50.774486+00:00",
+  "title": "Design System: Drift",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "True Black",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "#0a0a0a",
+          "#161616",
+          "#2b2b2b",
+          "#444444",
+          "#666666",
+          "#a1a1a1",
+          "#ededed",
+          "#ffffff"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Off-White Ink",
+        "canonical": "#ededed",
+        "tonalRamp": [
+          "#0a0a0a",
+          "#161616",
+          "#2b2b2b",
+          "#444444",
+          "#666666",
+          "#a1a1a1",
+          "#ededed",
+          "#ffffff"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Grey",
+        "canonical": "#a1a1a1",
+        "tonalRamp": [
+          "#0a0a0a",
+          "#161616",
+          "#2b2b2b",
+          "#444444",
+          "#666666",
+          "#a1a1a1",
+          "#ededed",
+          "#ffffff"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Faint Line",
+        "canonical": "#2b2b2b",
+        "tonalRamp": [
+          "#0a0a0a",
+          "#161616",
+          "#2b2b2b",
+          "#444444",
+          "#666666",
+          "#a1a1a1",
+          "#ededed",
+          "#ffffff"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Grey",
+        "canonical": "#444444",
+        "tonalRamp": [
+          "#0a0a0a",
+          "#161616",
+          "#2b2b2b",
+          "#444444",
+          "#666666",
+          "#a1a1a1",
+          "#ededed",
+          "#ffffff"
+        ]
+      },
+      "hover": {
+        "role": "neutral",
+        "displayName": "Hover Wash",
+        "canonical": "#161616",
+        "tonalRamp": [
+          "#0a0a0a",
+          "#161616",
+          "#2b2b2b",
+          "#444444",
+          "#666666",
+          "#a1a1a1",
+          "#ededed",
+          "#ffffff"
+        ]
+      },
+      "on": {
+        "role": "neutral",
+        "displayName": "Pressed Grey",
+        "canonical": "#1f1f1f",
+        "tonalRamp": [
+          "#0a0a0a",
+          "#161616",
+          "#2b2b2b",
+          "#444444",
+          "#666666",
+          "#a1a1a1",
+          "#ededed",
+          "#ffffff"
+        ]
+      },
+      "dialog-surface": {
+        "role": "neutral",
+        "displayName": "Dialog Black",
+        "canonical": "#0a0a0a",
+        "tonalRamp": [
+          "#0a0a0a",
+          "#161616",
+          "#2b2b2b",
+          "#444444",
+          "#666666",
+          "#a1a1a1",
+          "#ededed",
+          "#ffffff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "One-sentence product statement; 18px variant for dialog heading."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "The three plain facts; tabular numerals, 24px on phones."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Lede, max 62ch; 15px in the dialog."
+      },
+      "ui": {
+        "displayName": "UI",
+        "purpose": "Nav links and pill buttons; 15px nav on phones."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Chips, captions, requirements, fact labels; 13px for key hints and footer."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "The install Terminal command only."
+      }
+    },
+    "shadows": [],
+    "overlays": [
+      {
+        "name": "dialog-backdrop",
+        "value": "rgba(0, 0, 0, 0.75)",
+        "purpose": "Dims the page behind the install dialog."
+      },
+      {
+        "name": "fullscreen-capsule",
+        "value": "rgba(0, 0, 0, 0.78)",
+        "purpose": "Floating control bar over the fullscreen wallpaper, with a 1px #2b2b2b border and 20px radius."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state",
+        "value": "0.2s ease-out",
+        "purpose": "Color, background and border changes on hover and selection."
+      },
+      {
+        "name": "controls-fade",
+        "value": "opacity 0.6s ease-out",
+        "purpose": "Fullscreen controls fading out after idle."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition: none",
+        "purpose": "All transitions removed under prefers-reduced-motion; demo starts paused."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "560px"
+      },
+      {
+        "name": "no-download",
+        "value": "719px or (hover: none)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Pill",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one filled action per view (Download for Mac).",
+      "html": "<a class=\"ds-pill ds-pill-primary\" href=\"#\">Download for Mac</a>",
+      "css": ".ds-pill{font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;display:inline-flex;align-items:center;min-height:44px;padding:0 24px;border:1px solid var(--line-strong,#444);border-radius:999px;font-size:17px;text-decoration:none;color:var(--ink,#ededed);transition:background .2s ease-out,border-color .2s ease-out}.ds-pill-primary{background:var(--ink,#ededed);border-color:var(--ink,#ededed);color:#000}.ds-pill-primary:hover{background:#fff;border-color:#fff}.ds-pill:focus-visible{outline:2px solid var(--ink,#ededed);outline-offset:3px}"
+    },
+    {
+      "name": "Ghost Pill",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Every secondary action (View source).",
+      "html": "<a class=\"ds-ghost\" href=\"#\">View source</a>",
+      "css": ".ds-ghost{font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;display:inline-flex;align-items:center;min-height:44px;padding:0 24px;border:1px solid var(--line-strong,#444);border-radius:999px;font-size:17px;text-decoration:none;color:var(--ink,#ededed);background:transparent;transition:background .2s ease-out,border-color .2s ease-out}.ds-ghost:hover{background:var(--hover,#161616);border-color:#666}.ds-ghost:focus-visible{outline:2px solid var(--ink,#ededed);outline-offset:3px}"
+    },
+    {
+      "name": "Design Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Radiogroup picker for the nine designs; selected chip gets pressed-grey fill and hairline.",
+      "html": "<div class=\"ds-chips\" role=\"radiogroup\"><button class=\"ds-chip\" role=\"radio\" aria-checked=\"true\">Silk</button><button class=\"ds-chip\" role=\"radio\" aria-checked=\"false\">Rings</button><button class=\"ds-chip\" role=\"radio\" aria-checked=\"false\">Dots</button></div>",
+      "css": ".ds-chips{display:flex;gap:2px}.ds-chip{font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;min-height:36px;padding:0 10px;border:1px solid transparent;border-radius:999px;font-size:14px;color:var(--muted,#a1a1a1);background:none;cursor:pointer;transition:background .2s ease-out,color .2s ease-out,border-color .2s ease-out}.ds-chip:hover{background:var(--hover,#161616);color:var(--ink,#ededed)}.ds-chip[aria-checked=true]{border-color:var(--line-strong,#444);background:var(--on,#1f1f1f);color:var(--ink,#ededed)}.ds-chip:focus-visible{outline:2px solid var(--ink,#ededed);outline-offset:3px}"
+    },
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "Round 40px control with a 16px line icon (prev, next, pause, fullscreen).",
+      "html": "<button class=\"ds-icon\" aria-label=\"Next design\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"m6 3 5 5-5 5\"/></svg></button>",
+      "css": ".ds-icon{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:999px;background:none;color:var(--muted,#a1a1a1);cursor:pointer;transition:background .2s ease-out,color .2s ease-out}.ds-icon:hover{background:var(--hover,#161616);color:var(--ink,#ededed)}.ds-icon svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.ds-icon:focus-visible{outline:2px solid var(--ink,#ededed);outline-offset:3px}"
+    },
+    {
+      "name": "Top Bar",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Line-drawn moon mark left, plain-text links right.",
+      "html": "<header class=\"ds-top\"><a class=\"ds-moon\" href=\"#\" aria-label=\"Drift\"><svg viewBox=\"0 0 32 32\" width=\"36\" height=\"36\"><path d=\"M21.5 8.2a9 9 0 1 0 2.3 13.7A7.4 7.4 0 0 1 21.5 8.2z\"/></svg></a><nav class=\"ds-nav\"><a href=\"#\">GitHub</a><a href=\"#\">Install help</a><a href=\"#\">Download</a></nav></header>",
+      "css": ".ds-top{font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:#000}.ds-moon{display:grid;place-items:center;min-width:44px;min-height:44px}.ds-moon svg{fill:none;stroke:var(--ink,#ededed);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.ds-nav{display:flex;gap:4px}.ds-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:17px;text-decoration:none;color:var(--ink,#ededed);transition:color .2s ease-out}.ds-nav a:hover{color:var(--muted,#a1a1a1)}.ds-nav a:focus-visible{outline:2px solid var(--ink,#ededed);outline-offset:3px;border-radius:6px}"
+    },
+    {
+      "name": "Stage Frame",
+      "kind": "custom",
+      "refersTo": "stage-frame",
+      "description": "16:10 hairline-bordered window that holds the live shader; the one loud element.",
+      "html": "<figure class=\"ds-stage\"><div class=\"ds-frame\"></div><figcaption class=\"ds-cap\"><strong>Silk</strong>Design blurb</figcaption></figure>",
+      "css": ".ds-stage{font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;margin:0;max-width:880px}.ds-frame{aspect-ratio:16/10;border:1px solid var(--line-strong,#444);border-radius:16px;overflow:hidden;background:#000}.ds-cap{margin-top:20px;text-align:center;font-size:14px;line-height:1.45;color:var(--muted,#a1a1a1)}.ds-cap strong{display:block;color:var(--ink,#ededed);font-weight:500;font-size:16px}"
+    },
+    {
+      "name": "Command Field",
+      "kind": "input",
+      "refersTo": "command-field",
+      "description": "Copyable Terminal command inside the install dialog.",
+      "html": "<div class=\"ds-cmd\"><code>xattr -dr com.apple.quarantine /Applications/Drift.app</code><button>Copy</button></div>",
+      "css": ".ds-cmd{display:flex;align-items:stretch;gap:8px;padding:4px 4px 4px 12px;border:1px solid var(--line-strong,#444);border-radius:12px;background:#000;color:var(--ink,#ededed)}.ds-cmd code{flex:1;min-width:0;align-self:center;font:12px/1.5 ui-monospace,'SF Mono',Menlo,monospace;overflow-wrap:anywhere;user-select:all}.ds-cmd button{font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;flex:none;min-width:44px;min-height:44px;padding:0 14px;border:0;border-radius:9px;font-size:14px;color:inherit;background:var(--on,#1f1f1f);cursor:pointer;transition:background .2s ease-out}.ds-cmd button:hover{background:#2c2c2c}.ds-cmd button:focus-visible{outline:2px solid var(--ink,#ededed);outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Dark Room With One Window",
+    "overview": "**Creative North Star: \"The Dark Room With One Window\"**\n\nThe page is a black room that stays quiet so the wallpaper can be the only thing moving. Everything that is page (type, buttons, borders) is achromatic and small; the one loud element is the live shader running inside a framed window. The layout borrows a well-known AI tool site's restraint and inverts it to night: a narrow left-aligned column, plain-text navigation, pill buttons, generous black space.\n\nDensity is low and the type is modest. The headline is 20px at medium weight, not a hero; the body runs 18px. Color is reserved entirely for the shaders, which bring their own near-black light. Depth comes from hairline borders and a single step of tonal grey, never from shadow or glow.\n\nThe page stays out of the way the same way the app does on a desktop.",
+    "keyCharacteristics": [
+      "True black ground, one off-white ink, one muted grey, hairline greys.",
+      "System sans throughout, small sizes, medium weight only for headings and the selected design name.",
+      "Pills everywhere something is pressable: one filled off-white primary, ghost pills for the rest.",
+      "One framed 16:10 stage with a hairline border and 16px corners; it expands into a borderless fullscreen player.",
+      "Line-drawn SVG icons at 1.5 to 1.75 stroke, round caps."
+    ],
+    "rules": [
+      {
+        "name": "The Wallpaper Owns Color Rule",
+        "body": "No hue in the page chrome: no accent color, gradient or glow on text, buttons, borders or backgrounds. The live shader canvas is exempt; it is the product, and its light and gradients are the one place color lives.",
+        "section": "colors"
+      },
+      {
+        "name": "The Brightest Is The Button Rule",
+        "body": "Off-white ink at full fill appears once per view, on the primary pill. Its hover goes to pure white (#fff); nothing else gets brighter than ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Whisper Scale Rule",
+        "body": "Nothing on the page is larger than 30px, and only facts reach that. Headlines stay at 20px or below; emphasis comes from weight 500 and ink color.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Not Shadow Rule",
+        "body": "Separation is a 1px grey border or a one-step tonal change. If something needs to stand apart, darken what is behind it; never add a shadow or glow to what is in front.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep every page surface on true black (#000) and every border at 1px hairline grey.",
+      "**Do** use the off-white filled pill for exactly one primary action per view; every other button is a ghost pill, chip or round icon button.",
+      "**Do** keep type in the system sans at 20px or below for headings, with weight 500 as the only emphasis.",
+      "**Do** give nav links, pills and dialog controls a 44px hit area (40px icon buttons and 36px chips on desktop; chips grow to 44px on touch), and every control the shared 2px ink focus ring.",
+      "**Do** draw icons as 16px line SVGs at stroke 1.5 with round caps, colored by `currentColor`.",
+      "**Do** let the shader canvas carry all color, light and motion; chrome transitions stay at 0.2s ease-out and disappear under reduced motion."
+    ],
+    "donts": [
+      "**Don't** add hue, gradients or glow to page chrome (text, buttons, borders, backgrounds). The shader canvas is the only exemption.",
+      "**Don't** use box shadows; separate with a hairline border or a one-step darker or lighter surface.",
+      "**Don't** set a large hero headline or full-bleed glowing hero; the stage is framed inside the column flow.",
+      "**Don't** add square or slightly rounded buttons; pressable things are full pills."
+    ]
+  }
+}
